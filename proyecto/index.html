@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Deportes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Krub:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="preload" href="css/styles.css" as="styles">
+    <link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="img/icon.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- jQuery y Slick Carousel -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+</head>
+
+<body>
+<header class="header">
+    <h1 class="titulo">
+        <img src="img/icon.ico" alt="SportX Icon" style="height: 40px; vertical-align: middle; margin-right: 10px;">
+        SPORTX <span></span>
+    </h1>
+    <!-- La navegación de usuario se cargará aquí dinámicamente -->
+    <div id="nav-usuario-container"></div>
+</header>
+
+   <div class="nav-bg">
+    <nav class="navegacion-principal contenedor">
+        <a href="#">Inicio</a>
+        <a href="php/productos.php">Productos</a>
+        <a href="#">Fútbol</a>
+        <a href="#">Basketball</a>
+        <a href="#">Natación</a>
+        <a href="#">Contacto</a>
+        
+        
+    </nav>
+
+    <!-- Modal de inicio de sesión -->
+    <div id="modal-login" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="form-login" method="POST" action="php/login.php">
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="password">Contraseña:</label>
+                <!-- El backend espera el campo 'contrasena' -->
+                <input type="password" name="contrasena" id="password" required>
+
+                <button type="submit">Entrar</button>
+                <p class="texto-extra" style="margin-top:10px;">
+                    ¿No tienes una cuenta? 
+                    <a href="php/registrar.php">Regístrate aquí</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+    <section class="hero">
+        <div class="contenido-hero">
+            <h2>Tu tienda de deportes <span>en línea</span></h2>
+
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#0097A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 9.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />
+                    <path d="M6.428 12.494l7.314 -9.252" />
+                    <path d="M10.002 7.935l-2.937 -2.545" />
+                    <path d="M17.693 6.593l-8.336 9.979" />
+                    <path
+                        d="M17.591 6.376c.472 .907 .715 1.914 .709 2.935a7.263 7.263 0 0 1 -.72 3.18a19.085 19.085 0 0 1 -2.089 3c-.784 .933 -1.49 1.93 -2.11 2.98c-.314 .62 -.568 1.27 -.757 1.938c-.121 .36 -.277 .591 -.622 .591c-.315 0 -.463 -.136 -.626 -.593a10.595 10.595 0 0 0 -.779 -1.978a18.18 18.18 0 0 0 -1.423 -2.091c-.877 -1.184 -2.179 -2.535 -2.853 -4.071a7.077 7.077 0 0 1 -.621 -2.967a6.226 6.226 0 0 1 1.476 -4.055a6.25 6.25 0 0 1 4.811 -2.245a6.462 6.462 0 0 1 1.918 .284a6.255 6.255 0 0 1 3.686 3.092z" />
+                </svg>
+
+                Torreón, Coahuila</p>
+
+            <a class="boton" href="#">Ver productos</a>
+
+        </div>
+
+    </section>
+
+    <!-- SLIDER PRINCIPAL CON JQUERY -->
+    <section class="slider-principal contenedor">
+        <div class="slider-jquery">
+            <div class="slide">
+                <img src="img/camiseta.jpg" alt="Promoción 1">
+                <div class="slide-texto">
+                    <h2>Nueva Colección de Camisetas</h2>
+                    <p>Descubre los últimos modelos</p>
+                    <a href="php/carrito.php" class="boton">Ver más</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="img/novedad8.jpg" alt="Promoción 2">
+                <div class="slide-texto">
+                    <h2>Adidas Originals</h2>
+                    <p>Estilo y confort en cada paso</p>
+                    <a href="php/carrito.php" class="boton">Explorar</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="img/descuento1.jpg" alt="Promoción 3">
+                <div class="slide-texto">
+                    <h2>Ofertas Especiales</h2>
+                    <p>Hasta 40% de descuento</p>
+                    <a href="php/carrito.php" class="boton">Aprovechar</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="img/bofob.png" alt="Promoción 4">
+                <div class="slide-texto">
+                    <h2>Equipamiento Pro</h2>
+                    <p>Para atletas exigentes</p>
+                    <a href="php/carrito.php" class="boton">Comprar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Entrada inspirada en Under Armour -->
+<section class="entrada-underworld">
+    <div class="entrada-imagen">
+        <img src="img/under.jpg" alt="Return to the Underworld">
+        <div class="entrada-texto">
+            
+            <a href="#" class="boton">Ver colección</a>
+        </div>
+    </div>
+</section>
+
+    <!-- FLYER PROMOCIONAL ANIMADO -->
+    <section class="flyer-promocional">
+        <div class="flyer-contenido">
+            <div class="flyer-icono">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="flyer-texto">
+                <h3>¡SUPER OFERTA DEL DÍA!</h3>
+                <p>Envío GRATIS en compras mayores a $999 MXN | Usa el código: <span class="codigo">SPORTX2025</span></p>
+                <div class="contador-oferta">
+                    <p style="margin-top: 1rem; font-size: 1.4rem;">¡La oferta termina en:</p>
+                    <div id="countdown" style="font-size: 2.5rem; font-weight: bold; color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.8);">
+                        <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flyer-btn">
+                <a href="#" class="boton-flyer">¡Comprar ahora!</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="lista-productos contenedor">
+        <div class="letrero-llamativo">
+        <h2>
+            Llévate los mejores <span style="color:var(--rojo);">TENIS DE HOMBRE, MUJER y NIÑO</span>, 
+            ROPA Y ACCESORIOS deportivos de las mejores marcas.
+             <span style="color:var(--primario);">#LASMEJORESMARCAS</span>
+        </h2>
+        <p class="frase-moda">
+            Moda deportiva para acompañarte en cada paso. En mi vida, mis acciones y mis pasos... <strong>¡Decido yo!</strong>
+        </p>
+    </div>
+    <h2>Productos destacados</h2>
+    <ul class="productos">
+        <li class="producto">
+            <img src="img/Futbal.png" alt="Balón de fútbol">
+            <h3>Balón de Fútbol</h3>
+            <p>Balón profesional para partidos y entrenamientos.</p>
+            <p class="precio">$450 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/Tenis.jpg" alt="Tenis deportivos">
+            <h3>Tenis Deportivos</h3>
+            <p>Comodidad y estilo para cualquier deporte.</p>
+            <p class="precio">$1,200 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/camiseta.jpg" alt="Camiseta deportiva">
+            <h3>Camiseta Deportiva</h3>
+            <p>Material transpirable y diseño moderno.</p>
+            <p class="precio">$350 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/guantes.jpg" alt="Guantes de portero">
+            <h3>Guantes de Portero</h3>
+            <p>Protección y agarre superior para tus partidos de fútbol.</p>
+            <p class="precio">$600 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/basquetbol.jpg" alt="Balón de basketball">
+            <h3>Balón de Basketball</h3>
+            <p>Balón oficial para juegos en interiores y exteriores.</p>
+            <p class="precio">$500 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/mochila.jpg" alt="Mochila deportiva">
+            <h3>Mochila Deportiva</h3>
+            <p>Espaciosa y resistente, perfecta para llevar tu equipo.</p>
+            <p class="precio">$650 MXN</p>
+        </li>
+        <li class="producto">
+            <img src="img/raqueta.jpg" alt="Raqueta de tenis">
+            <h3>Raqueta de Tenis</h3>
+            <p>Ligera y potente, ideal para jugadores de todos los niveles.</p>
+            <p class="precio">$900 MXN</p>
+        </li>
+    </ul>
+</section>
+
+<!-- CARRUSEL DE NOVEDADES CON JQUERY -->
+<section class="novedades contenedor">
+    <h2>Novedades</h2>
+    <div class="carrusel-novedades">
+        <div class="novedad">
+            <img src="img/novedad1.jpg" alt="Novedad 1">
+            <p>Tenis Nike Air Max 2025</p>
+            <span class="precio-novedad">$2,299 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad2.jpg" alt="Novedad 2">
+            <p>Sudadera Adidas Originals</p>
+            <span class="precio-novedad">$899 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad3.jpg" alt="Novedad 3">
+            <p>Balón Puma Pro</p>
+            <span class="precio-novedad">$499 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad4.jpg" alt="Novedad 4">
+            <p>Mochila Under Armour</p>
+            <span class="precio-novedad">$1,199 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad5.jpg" alt="Novedad 5">
+            <p>Tenis New Balance 740</p>
+            <span class="precio-novedad">$1,799 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad6.jpg" alt="Novedad 6">
+            <p>Sudadera Jordan Deep Fish</p>
+            <span class="precio-novedad">$1,499 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad7.jpg" alt="Novedad 7">
+            <p>Tenis Under Armour Sola</p>
+            <span class="precio-novedad">$1,899 MXN</span>
+        </div>
+        <div class="novedad">
+            <img src="img/novedad8.jpg" alt="Novedad 8">
+            <p>Tenis Reebok Club C Revenge Vintage</p>
+            <span class="precio-novedad">$1,399 MXN</span>
+        </div>
+    </div>
+</section>
+
+<!-- Apartado de descuentos deslizable -->
+<section class="descuentos contenedor">
+    <h2>Ofertas</h2>
+    <div class="barra-descuentos">
+        <div class="descuento-producto">
+            <div class="descuento-etiqueta">-40%</div>
+            <img src="img/descuento1.jpg" alt="Tenis en descuento">
+            <h3>Tenis Nike Air Max Dn8</h3>
+            <p>Antes: <span class="tachado">$4,299 MXN</span></p>
+            <p class="precio-descuento">$2,579 MXN</p>
+        </div>
+        <div class="descuento-producto">
+            <div class="descuento-etiqueta">-15%</div>
+            <img src="img/descuento2.jpg" alt="Sudadera en descuento">
+            <h3>Tenis Samba LT</h3>
+            <p>Antes: <span class="tachado">$2,015 MXN</span></p>
+            <p class="precio-descuento">$2,399 MXN</p>
+        </div>
+         <div class="descuento-producto">
+            <div class="descuento-etiqueta">-30%</div>
+            <img src="img/descuento3.jpg" alt="Sudadera en descuento">
+            <h3>Tenis Palermo</h3>
+            <p>Antes: <span class="tachado">$1,999 MXN</span></p>
+            <p class="precio-descuento">$999 MXN</p>
+        </div>
+              <div class="descuento-producto">
+            <div class="descuento-etiqueta">-40%</div>
+            <img src="img/descuento4.jpg" alt="Sudadera en descuento">
+            <h3>Nike Tiempo Legend 10 Academy</h3>
+            <p>Antes: <span class="tachado">$1,999 MXN</span></p>
+            <p class="precio-descuento">$1,199 MXN</p>
+        </div>
+         <div class="descuento-producto">
+            <div class="descuento-etiqueta">-40%</div>
+            <img src="img/descuento5.jpg" alt="Sudadera en descuento">
+            <h3>Jordan Air</h3>
+            <p>Antes: <span class="tachado">$849 MXN</span></p>
+            <p class="precio-descuento">$509 MXN</p>
+        </div>
+             <div class="descuento-producto">
+            <div class="descuento-etiqueta">-40%</div>
+            <img src="img/despuento6.jpg" alt="Sudadera en descuento">
+            <h3>Tenis Premier Trinity</h3>
+            <p>Antes: <span class="tachado">$2,799 MXN</span></p>
+            <p class="precio-descuento">$1,679 MXN</p>
+        </div>
+              <div class="descuento-producto">
+            <div class="descuento-etiqueta">-20%</div>
+            <img src="img/descuento8.jpg" alt="Sudadera en descuento">
+            <h3>Curry Series 7</h3>
+            <p>Antes: <span class="tachado">$4,999 MXN</span></p>
+            <p class="precio-descuento">$3,999 MXN</p>
+        </div>
+        <!-- Agrega más productos si quieres -->
+    </div>
+</section>
+
+<section class="categorias-top contenedor">
+    <h2>Categorías Top</h2>
+    <ul class="categorias-lista">
+        <li class="categoria">
+            <img src="img/bofob.png" alt="Fútbol">
+            <h3>Fútbol</h3>
+        </li>
+        <li class="categoria">
+            <img src="img/mj.png" alt="Basketball">
+            <h3>Basketball</h3>
+        </li>
+        <li class="categoria">
+            <img src="img/natacion.png" alt="Natación">
+            <h3>Natación</h3>
+        </li>
+        <li class="categoria">
+            <img src="img/tenisc.png" alt="Tenis">
+            <h3>Tenis</h3>
+        </li>
+        <li class="categoria">
+            <img src="img/gym.png" alt="Gimnasio">
+            <h3>Gimnasio</h3>
+        </li>
+    </ul>
+</section>
+
+<section class="marcas contenedor">
+    <h2>Marcas</h2>
+    <ul class="lista-marcas">
+        <li><a href="#"><img src="img/nike.png" alt="Nike"></a></li>
+        <li><a href="#"><img src="img/adidas.png" alt="Adidas"></a></li>
+        <li><a href="#"><img src="img/puma.png" alt="Puma"></a></li>
+        <li><a href="#"><img src="img/reebook.png" alt="Reebok"></a></li>
+        <li><a href="#"><img src="img/underarmour.png" alt="Under Armour"></a></li>
+        <!-- Agrega más marcas si quieres -->
+    </ul>
+</section>
+
+
+
+<!-- Formulario de sugerencias -->
+<section class="sugerencias contenedor">
+    <h2>¿Qué te ha parecido comprar en nuestra página?</h2>
+    <form class="form-sugerencias">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="comentario">Comentario o sugerencia:</label>
+        <textarea id="comentario" name="comentario" rows="4" required></textarea>
+
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+<!-- Fin formulario sugerencias -->
+
+<!-- Botón Volver Arriba -->
+<button id="btn-volver-arriba" class="btn-volver-arriba" title="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados SportX</p>
+    </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const productos = document.querySelectorAll('.productos .producto');
+    productos.forEach((producto, i) => {
+        setTimeout(() => {
+            producto.classList.add('visible');
+        }, 200 * i); // 200ms de diferencia entre cada producto
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animación de productos
+    const productos = document.querySelectorAll('.productos .producto');
+    productos.forEach((producto, i) => {
+        setTimeout(() => {
+            producto.classList.add('visible');
+        }, 200 * i);
+    });
+
+    // Formulario de sugerencias
+    const form = document.querySelector('.form-sugerencias');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        form.innerHTML = '<p style="color: #0097A7; font-weight: bold;">¡Gracias por tu comentario!</p>';
+    });
+});
+</script>
+<script>
+// Control del modal (solo si existe el icono/elementos)
+const modal = document.getElementById('modal-login');
+const btnLogin = document.getElementById('btn-login');
+const spanCerrar = document.getElementsByClassName('cerrar')[0];
+if (modal && btnLogin && spanCerrar) {
+    btnLogin.onclick = () => modal.style.display = 'block';
+    spanCerrar.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; }
+}
+
+// Función para cargar la navegación de usuario
+function cargarNavegacionUsuario() {
+    fetch('php/session_nav.php')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('nav-usuario-container').innerHTML = html;
+        })
+        .catch(error => console.error('Error cargando la navegación:', error));
+}
+
+// Cargar la navegación cuando la página cargue
+document.addEventListener('DOMContentLoaded', cargarNavegacionUsuario);
+
+// Actualizar la navegación cada minuto para mantener el contador del carrito actualizado
+setInterval(cargarNavegacionUsuario, 60000);
+</script>
+
+<!-- JavaScript para jQuery components -->
+<script src="js/slider.js"></script>
+<script src="js/carrusel.js"></script>
+<script src="js/flyer.js"></script>
+
+<!-- JavaScript personalizado (vanilla JS) -->
+<script src="js/funciones.js"></script>
+<script src="js/validations.js"></script>
+
+</body>
+</html>
